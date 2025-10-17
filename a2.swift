@@ -20,32 +20,102 @@ func isPrime(_ n: Int) -> Bool {
 print(isPrime(13))
 
 // TASK 3
-func cToF(_ c: Double) -> Double { (c * 9 / 5) + 32 }
+func cToF(_ c: Double) -> Double { (c * 9/5) + 32 }
 func cToK(_ c: Double) -> Double { c + 273.15 }
-func fToC(_ f: Double) -> Double { (f - 32) * 5 / 9 }
-func fToK(_ f: Double) -> Double { (f - 32) * 5 / 9 + 273.15 }
+func fToC(_ f: Double) -> Double { (f - 32) * 5/9 }
+func fToK(_ f: Double) -> Double { (f - 32) * 5/9 + 273.15 }
 func kToC(_ k: Double) -> Double { k - 273.15 }
-func kToF(_ k: Double) -> Double { (k - 273.15) * 9 / 5 + 32 }
+func kToF(_ k: Double) -> Double { (k - 273.15) * 9/5 + 32 }
 
-print(cToF(25))
-print(fToC(77))
-print(kToC(300))
+print("Введите число:")
+if let s = readLine(), let value = Double(s) {
+    print("Введите единицу (C, F или K):")
+    if let unit = readLine() {
+        if unit == "C" {
+            print("F: \(cToF(value))")
+            print("K: \(cToK(value))")
+        } else if unit == "F" {
+            print("C: \(fToC(value))")
+            print("K: \(fToK(value))")
+        } else if unit == "K" {
+            print("C: \(kToC(value))")
+            print("F: \(kToF(value))")
+        } else {
+            print("Неверная единица")
+        }
+    }
+}
+
 
 // TASK 4
-var list: [String] = []
-list.append("Milk")
-list.append("Bread")
-print(list)
-list.remove(at: 0)
-print(list)
+var shoppingList: [String] = []
+
+while true {
+    print("""
+    
+    1. Add item
+    2. Remove item
+    3. Show list
+    4. Exit
+    Enter choice:
+    """)
+    
+    if let choice = readLine() {
+        if choice == "1" {
+            print("Enter item to add:")
+            if let item = readLine() {
+                shoppingList.append(item)
+                print("\(item) added!")
+            }
+        } else if choice == "2" {
+            print("Enter item to remove:")
+            if let item = readLine() {
+                if let index = shoppingList.firstIndex(of: item) {
+                    shoppingList.remove(at: index)
+                    print("\(item) removed!")
+                } else {
+                    print("Item not found!")
+                }
+            }
+        } else if choice == "3" {
+            print("Shopping list:")
+            if shoppingList.isEmpty {
+                print("List is empty.")
+            } else {
+                for (i, item) in shoppingList.enumerated() {
+                    print("\(i + 1). \(item)")
+                }
+            }
+        } else if choice == "4" {
+            print("Goodbye!")
+            break
+        } else {
+            print("Invalid choice, try again.")
+        }
+    }
+}
+
 
 // TASK 5
-let text = "Hello hello world world world"
-let clean = text.lowercased().filter { $0.isLetter || $0.isWhitespace }
-let words = clean.split(separator: " ")
-var freq: [String: Int] = [:]
-for w in words { freq[String(w), default: 0] += 1 }
-for (word, count) in freq { print("\(word): \(count)") }
+import Foundation
+
+print("Enter a sentence:")
+
+if let text = readLine() {
+    let cleanText = text.lowercased().components(separatedBy: CharacterSet.punctuationCharacters).joined()
+    let words = cleanText.split(separator: " ").map { String($0) }
+    var freq: [String: Int] = [:]
+    
+    for word in words {
+        freq[word, default: 0] += 1
+    }
+    
+    print("\nWord frequencies:")
+    for (word, count) in freq {
+        print("\(word): \(count)")
+    }
+}
+
 
 // TASK 6
 func fibonacci(_ n: Int) -> [Int] {
@@ -71,10 +141,19 @@ for (name, score) in students {
 
 // TASK 8
 func isPalindrome(_ text: String) -> Bool {
-    let clean = text.lowercased().filter { $0.isLetter }
-    return clean == String(clean.reversed())
+    var cleaned = ""
+    for ch in text.lowercased() {
+        if ch.isLetter || ch.isNumber {
+            cleaned.append(ch)
+        }
+    }
+    let reversed = String(cleaned.reversed())
+    return cleaned == reversed
 }
-print(isPalindrome("Kazak"))
+
+print(isPalindrome("Racecar"))   
+print(isPalindrome("Hello"))    
+)
 
 // TASK 9
 while true {
@@ -112,3 +191,4 @@ func hasUniqueChars(_ text: String) -> Bool {
     return true
 }
 print(hasUniqueChars("Swift"))
+
